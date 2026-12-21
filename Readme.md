@@ -38,7 +38,7 @@ Before build, set the target board. Available boards:
 
 ### Arduino
   - Update your esp32 board manager version
-  - Install dependent libraries from your Arduino libraries manager  
+  - Install dependent libraries from your Arduino libraries manager, including modem-freeRTOS 1.0.12.
   - Compile code. Check for correct output
 
 ### Github Actions
