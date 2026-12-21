@@ -23,7 +23,7 @@ docker=false
 force_lib_install=false
 libs="ESP32httpUpdate@2.1.145 ArduinoJson@6.19.4 
       ESP32Logger2@1.0.3 EspMQTTClientFork@1.13.4
-			Time@1.6.1 esp32-BG95@1.0.6 modem-freeRTOS@1.0.11
+			Time@1.6.1 esp32-BG95@1.0.6 modem-freeRTOS@1.0.12
 			sysfile@1.0.3 autorequest@1.0.1 alarm@1.0.1 modbusrtu@1.0.1
 			"
 
@@ -268,10 +268,10 @@ for lib in $libs; do
       echo "Installed version: $installed_version"
     fi
 
-    if [ -n "$requested_version" ] && [ -n "$installed_version" ] && [ "$installed_version" != "$requested_version" ]; then
+    if [ -n "$requested_version" ] && { [ -n "$installed_version" ] || [ "$lib_name" = "modem-freeRTOS" ]; } && [ "$installed_version" != "$requested_version" ]; then
       echo -e "${YELLOW}Version mismatch for $lib_name:${NC} requested=${RED}${requested_version}${NC}, installed=${RED}${installed_version}${NC}"
-      if [ "$force_lib_install" == "true" ]; then
-        echo "-f provided: forcing install of $lib"
+      if [ "$force_lib_install" == "true" ] || [ "$lib_name" = "modem-freeRTOS" ]; then
+        echo "Installing required version of $lib"
         arduino-cli lib install "$lib"
         if [ $? -ne 0 ]; then
           echo "Error: Failed to install $lib"
